@@ -1,0 +1,6 @@
+[submodule "engine"]
+	path = engine
+	url = https://github.com/FWGS/xash3d-fwgs
+[submodule "hlsdk"]
+	path = hlsdk
+	url = https://github.com/FWGS/hlsdk-portable
