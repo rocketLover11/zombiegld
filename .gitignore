@@ -1,0 +1,11 @@
+build/
+dist/
+*.o
+*.so
+*.dll
+*.dylib
+game/dlls/
+game/cl_dlls/
+*.bsp
+*.d
+.cache/
