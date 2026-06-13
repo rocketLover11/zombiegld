@@ -1,0 +1,36 @@
+name: Package Release
+
+on:
+    push:
+        tags:
+            - 'v*'
+
+jobs:
+    package:
+        runs-on: ubuntu-latest
+        needs: []
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                submodules: recursive
+            
+            - name: Download all build artifacts
+              uses: actions/download-artifact@v4
+            
+            - name: Package Linux
+              run: |
+                mkdir -p dist/zombiegld-linux
+                cp -r game/ dist/zombiegld-linux/
+                cp linux-dlls/* dist/zombiegld-linux/game/dlls/
+                tar -czf dist/zombiegld-linux-${{ github.ref_name }}.tar.gz -C dist zombiegld-linux
+            
+            - name: Package Windows
+              run: |
+                mkdir -p dist/zombiegld-windows
+                cp -r game/ dist/zombiegld-windows/
+                cp windows-dlls/* dist/zombiegld-windows/game/dlls/
+            
+            - name: Create GitHub Release
+              uses: softprops/action-gh-release@v2
+              with:
+                files: dist/*
